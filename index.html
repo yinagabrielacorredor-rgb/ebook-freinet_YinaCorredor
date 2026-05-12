@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>E-Book: Proyecto Pedagógico – Aprendizaje Autónomo | Colegio Freinet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --azul-oscuro: #0B2545;
+    --azul-medio: #134074;
+    --azul-claro: #1A6FA8;
+    --acento: #E8A838;
+    --acento-suave: #FDF3E0;
+    --verde: #2E7D5A;
+    --verde-suave: #E8F5EE;
+    --blanco: #FFFFFF;
+    --gris-claro: #F4F6F9;
+    --gris-borde: #DDE3EC;
+    --texto-principal: #0B2545;
+    --texto-secundario: #4A5568;
+    --texto-suave: #718096;
+    --radio: 12px;
+    --radio-grande: 20px;
+    --sombra: 0 4px 24px rgba(11,37,69,0.10);
+    --sombra-hover: 0 8px 40px rgba(11,37,69,0.16);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gris-claro);
+    color: var(--texto-principal);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(11,37,69,0.97);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+    border-bottom: 2px solid var(--acento);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--blanco);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-logo span { color: var(--acento); }
+
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.activo {
+    color: var(--acento);
+    background: rgba(232,168,56,0.12);
+  }
+
+  /* PORTADA */
+  #portada {
+    min-height: 100vh;
+    background: linear-gradient(145deg, var(--azul-oscuro) 0%, var(--azul-medio) 55%, #1A5F9A 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 64px;
+  }
+
+  .portada-fondo {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.3) 60px, rgba(255,255,255,0.3) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.3) 60px, rgba(255,255,255,0.3) 61px);
+  }
+
+  .portada-circulo {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.07;
+    background: var(--acento);
+  }
+
+  .portada-contenido {
+    position: relative;
+    text-align: center;
+    max-width: 820px;
+    padding: 3rem 2rem;
+    animation: fadeInUp 1s ease both;
+  }
+
+  .portada-badge {
+    display: inline-block;
+    background: rgba(232,168,56,0.18);
+    border: 1px solid rgba(232,168,56,0.5);
+    color: var(--acento);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.45rem 1.2rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+  }
+
+  .portada-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    color: var(--blanco);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .portada-titulo em {
+    color: var(--acento);
+    font-style: italic;
+  }
+
+  .portada-subtitulo {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 0.75rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .portada-colegio {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .portada-fases {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .portada-fase {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 10px;
+    padding: 0.8rem 1.4rem;
+    color: rgba(255,255,255,0.9);
+    font-size: 0.83rem;
+    font-weight: 500;
+    text-align: center;
+    min-width: 150px;
+    transition: all 0.25s;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+  }
+
+  .portada-fase:hover {
+    background: rgba(232,168,56,0.15);
+    border-color: var(--acento);
+    color: var(--acento);
+    transform: translateY(-3px);
+  }
+
+  .portada-fase .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--acento);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .btn-explorar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--acento);
+    color: var(--azul-oscuro);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.85rem 2.2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.25s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-explorar:hover {
+    background: #f0b940;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(232,168,56,0.4);
+  }
+
+  /* SECCIONES */
+  section {
+    padding: 5rem 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .seccion-header {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .seccion-numero {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--azul-oscuro);
+    color: var(--acento);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .seccion-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--azul-oscuro);
+    line-height: 1.2;
+  }
+
+  .seccion-subtitulo {
+    font-size: 0.9rem;
+    color: var(--acento);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .divisor {
+    height: 3px;
+    background: linear-gradient(90deg, var(--acento) 0%, transparent 100%);
+    border-radius: 2px;
+    margin-bottom: 2.5rem;
+    width: 80px;
+  }
+
+  /* TARJETAS */
+  .tarjeta {
+    background: var(--blanco);
+    border-radius: var(--radio-grande);
+    padding: 2rem;
+    box-shadow: var(--sombra);
+    border: 1px solid var(--gris-borde);
+    transition: box-shadow 0.3s;
+  }
+
+  .tarjeta:hover { box-shadow: var(--sombra-hover); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+
+  @media (max-width: 700px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+  }
+
+  /* FASE 1 */
+  .info-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--acento-suave);
+    color: #7A5200;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+  }
+
+  .contexto-bloque {
+    border-left: 4px solid var(--azul-claro);
+    padding-left: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contexto-bloque h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+    margin-bottom: 0.5rem;
+  }
+
+  .contexto-bloque p {
+    font-size: 0.92rem;
+    color: var(--texto-secundario);
+    line-height: 1.75;
+  }
+
+  .sintoma-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radio);
+    margin-bottom: 0.6rem;
+    font-size: 0.88rem;
+    color: var(--texto-secundario);
+    line-height: 1.6;
+  }
+
+  .sintoma-item.sintoma { background: #FEF3F2; border-left: 3px solid #E24B4A; }
+  .sintoma-item.causa { background: #FFF8EC; border-left: 3px solid var(--acento); }
+  .sintoma-item.efecto { background: var(--verde-suave); border-left: 3px solid var(--verde); }
+
+  .sintoma-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .meta-pregunta {
+    background: var(--gris-claro);
+    border-radius: var(--radio);
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .meta-pregunta .q {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--azul-claro);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .meta-pregunta p {
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+    line-height: 1.7;
+  }
+
+  .reto-box {
+    background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-medio) 100%);
+    border-radius: var(--radio-grande);
+    padding: 2rem 2.5rem;
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  .reto-box .etiqueta {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--acento);
+    margin-bottom: 0.75rem;
+  }
+
+  .reto-box p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--blanco);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* ROLES */
+  .rol-card {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: var(--radio);
+    padding: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.2s;
+  }
+
+  .rol-card:hover {
+    border-color: var(--azul-claro);
+    box-shadow: 0 4px 16px rgba(26,111,168,0.12);
+    transform: translateX(4px);
+  }
+
+  .rol-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--azul-oscuro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .rol-nombre {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 0.15rem;
+  }
+
+  .rol-desc {
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+  }
+
+  /* FASE 2 */
+  .proyecto-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+  }
+
+  .resultado-card {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-top: 4px solid var(--azul-claro);
+    border-radius: var(--radio);
+    padding: 1.5rem;
+  }
+
+  .resultado-numero {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(26,111,168,0.12);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .resultado-texto {
+    font-size: 0.88rem;
+    color: var(--texto-secundario);
+    line-height: 1.7;
+    font-weight: 500;
+  }
+
+  /* GUÍAS TABS */
+  .tabs-container { margin-top: 1.5rem; }
+
+  .tabs-nav {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 2px solid var(--gris-borde);
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 0;
+  }
+
+  .tab-btn {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: -2px;
+  }
+
+  .tab-btn.activo {
+    color: var(--azul-claro);
+    border-bottom-color: var(--azul-claro);
+  }
+
+  .tab-btn:hover:not(.activo) { color: var(--azul-oscuro); }
+
+  .tab-panel { display: none; animation: fadeIn 0.3s ease; }
+  .tab-panel.activo { display: block; }
+
+  .guia-seccion {
+    margin-bottom: 1.5rem;
+  }
+
+  .guia-seccion h4 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--azul-claro);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .guia-seccion h4::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 14px;
+    background: var(--azul-claro);
+    border-radius: 2px;
+  }
+
+  .guia-seccion p, .guia-seccion li {
+    font-size: 0.88rem;
+    color: var(--texto-secundario);
+    line-height: 1.75;
+  }
+
+  .guia-seccion ul {
+    padding-left: 1.2rem;
+  }
+
+  .guia-seccion li { margin-bottom: 0.3rem; }
+
+  .eval-pill {
+    display: inline-block;
+    background: var(--verde-suave);
+    color: var(--verde);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    margin-right: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+
+  /* AUTORREGULACIÓN */
+  .auto-card {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: var(--radio);
+    padding: 1.4rem;
+  }
+
+  .auto-card .icono-area {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .auto-card h4 {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 0.5rem;
+  }
+
+  .auto-card p {
+    font-size: 0.85rem;
+    color: var(--texto-secundario);
+    line-height: 1.7;
+  }
+
+  /* FASE 3 */
+  .moti-card {
+    background: var(--blanco);
+    border-radius: var(--radio-grande);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    border: 1px solid var(--gris-borde);
+  }
+
+  .moti-card-header {
+    padding: 1.5rem 2rem 1rem;
+    border-bottom: 1px solid var(--gris-borde);
+  }
+
+  .moti-card-body { padding: 1.5rem 2rem; }
+
+  .estrategia-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--gris-borde);
+  }
+
+  .estrategia-item:last-child { border-bottom: none; }
+
+  .estrategia-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--azul-oscuro);
+    color: var(--acento);
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .estrategia-texto strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+  }
+
+  .estrategia-texto p {
+    font-size: 0.85rem;
+    color: var(--texto-secundario);
+    line-height: 1.65;
+  }
+
+  .cita-bloque {
+    background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-medio) 100%);
+    border-radius: var(--radio-grande);
+    padding: 2.5rem;
+    text-align: center;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cita-bloque::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 10rem;
+    color: rgba(232,168,56,0.12);
+    line-height: 1;
+  }
+
+  .cita-bloque blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--blanco);
+    font-style: italic;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .cita-bloque cite {
+    font-size: 0.82rem;
+    color: var(--acento);
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .logros-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .logro-item {
+    background: var(--gris-claro);
+    border-radius: var(--radio);
+    padding: 1.2rem;
+    border: 1px solid var(--gris-borde);
+  }
+
+  .logro-item .emoji {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .logro-item h4 {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 0.35rem;
+  }
+
+  .logro-item p {
+    font-size: 0.83rem;
+    color: var(--texto-secundario);
+    line-height: 1.65;
+  }
+
+  /* REFERENCIAS */
+  .ref-item {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radio);
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    margin-bottom: 0.75rem;
+    font-size: 0.87rem;
+    color: var(--texto-secundario);
+    line-height: 1.7;
+    transition: border-color 0.2s;
+  }
+
+  .ref-item:hover { border-color: var(--azul-claro); }
+
+  .ref-item a {
+    color: var(--azul-claro);
+    font-size: 0.8rem;
+    display: block;
+    margin-top: 0.25rem;
+    word-break: break-all;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--azul-oscuro);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.83rem;
+    line-height: 1.8;
+    border-top: 2px solid var(--acento);
+  }
+
+  footer strong { color: var(--acento); }
+
+  /* SEPARADOR VISUAL */
+  .sep {
+    height: 1px;
+    background: var(--gris-borde);
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* FONDO ALTERNO */
+  .fondo-alterno {
+    background: var(--blanco);
+  }
+
+  /* ANIMACIONES */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SCROLL TOP */
+  .scroll-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    background: var(--azul-oscuro);
+    color: var(--acento);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    transition: all 0.25s;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .scroll-top.visible { opacity: 1; pointer-events: all; }
+  .scroll-top:hover { background: var(--azul-claro); transform: translateY(-2px); }
+
+  /* PROGRESO */
+  .barra-progreso {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    height: 3px;
+    background: var(--acento);
+    z-index: 999;
+    transition: width 0.1s;
+    width: 0%;
+  }
+
+  /* TAG DE FASE */
+  .fase-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--azul-oscuro);
+    color: var(--acento);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- Barra de progreso -->
+<div class="barra-progreso" id="progreso"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">E-Book <span>Freinet</span></div>
+  <ul class="nav-links">
+    <li><a href="#portada">Inicio</a></li>
+    <li><a href="#fase1">Fase 1</a></li>
+    <li><a href="#fase2">Fase 2</a></li>
+    <li><a href="#fase3">Fase 3</a></li>
+    <li><a href="#referencias">Referencias</a></li>
+  </ul>
+</nav>
+
+<!-- PORTADA -->
+<section id="portada" style="max-width:100%; padding: 0; margin: 0;">
+  <div style="min-height:100vh; background: linear-gradient(145deg, #0B2545 0%, #134074 55%, #1A5F9A 100%); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; padding-top:64px;">
+    <div class="portada-fondo"></div>
+    <div style="position:absolute; width:500px; height:500px; border-radius:50%; background:rgba(232,168,56,0.06); top:-150px; right:-150px;"></div>
+    <div style="position:absolute; width:300px; height:300px; border-radius:50%; background:rgba(232,168,56,0.05); bottom:-80px; left:-80px;"></div>
+
+    <div style="position:relative; text-align:center; max-width:840px; padding:3rem 2rem; animation: fadeInUp 1s ease both;">
+      <div style="display:inline-block; background:rgba(232,168,56,0.15); border:1px solid rgba(232,168,56,0.45); color:#E8A838; font-size:0.78rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; padding:0.45rem 1.2rem; border-radius:100px; margin-bottom:1.75rem;">
+        Curso Aprendizaje Autónomo · Código 445006 · UNAD
+      </div>
+
+      <h1 style="font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,3.4rem); font-weight:900; color:#fff; line-height:1.18; margin-bottom:1rem;">
+        Estrategias para Fortalecer el<br><em style="color:#E8A838; font-style:italic;">Aprendizaje Autónomo</em><br>en Bachillerato
+      </h1>
+
+      <p style="font-size:1.05rem; color:rgba(255,255,255,0.72); margin-bottom:0.5rem; line-height:1.6;">
+        A través de la Organización y la Autorregulación
+      </p>
+      <p style="font-size:0.9rem; color:rgba(255,255,255,0.48); margin-bottom:2.75rem;">
+        Colegio de Educación Técnica y Académica Freinet · Sede Administrativa · Bogotá D.C.
+      </p>
+
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-bottom:2.75rem;">
+        <a href="#fase1" style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.18); border-radius:10px; padding:0.8rem 1.3rem; color:rgba(255,255,255,0.9); font-size:0.83rem; font-weight:500; text-align:center; min-width:145px; text-decoration:none; transition:all 0.25s; display:block;"
+           onmouseover="this.style.background='rgba(232,168,56,0.15)'; this.style.borderColor='#E8A838'; this.style.color='#E8A838';"
+           onmouseout="this.style.background='rgba(255,255,255,0.07)'; this.style.borderColor='rgba(255,255,255,0.18)'; this.style.color='rgba(255,255,255,0.9)';">
+          <span style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:#E8A838; display:block;">1</span>
+          Preparación y Diagnóstico
+        </a>
+        <a href="#fase2" style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.18); border-radius:10px; padding:0.8rem 1.3rem; color:rgba(255,255,255,0.9); font-size:0.83rem; font-weight:500; text-align:center; min-width:145px; text-decoration:none; display:block;"
+           onmouseover="this.style.background='rgba(232,168,56,0.15)'; this.style.borderColor='#E8A838'; this.style.color='#E8A838';"
+           onmouseout="this.style.background='rgba(255,255,255,0.07)'; this.style.borderColor='rgba(255,255,255,0.18)'; this.style.color='rgba(255,255,255,0.9)';">
+          <span style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:#E8A838; display:block;">2</span>
+          Diseño del Proyecto
+        </a>
+        <a href="#fase3" style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.18); border-radius:10px; padding:0.8rem 1.3rem; color:rgba(255,255,255,0.9); font-size:0.83rem; font-weight:500; text-align:center; min-width:145px; text-decoration:none; display:block;"
+           onmouseover="this.style.background='rgba(232,168,56,0.15)'; this.style.borderColor='#E8A838'; this.style.color='#E8A838';"
+           onmouseout="this.style.background='rgba(255,255,255,0.07)'; this.style.borderColor='rgba(255,255,255,0.18)'; this.style.color='rgba(255,255,255,0.9)';">
+          <span style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:#E8A838; display:block;">3</span>
+          Reflexión y Automotivación
+        </a>
+      </div>
+
+      <a href="#fase1" style="display:inline-flex; align-items:center; gap:0.5rem; background:#E8A838; color:#0B2545; font-weight:700; font-size:0.95rem; padding:0.85rem 2.2rem; border-radius:100px; text-decoration:none; transition:all 0.25s;"
+         onmouseover="this.style.background='#f0b940'; this.style.transform='translateY(-2px)';"
+         onmouseout="this.style.background='#E8A838'; this.style.transform='translateY(0)';">
+        Explorar el Proyecto ↓
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== FASE 1 ======================== -->
+<div class="fondo-alterno">
+<section id="fase1" class="fade-in">
+  <div class="fase-tag">● Fase 1</div>
+  <div class="seccion-header">
+    <div class="seccion-numero">1</div>
+    <div>
+      <div class="seccion-subtitulo">Diagnóstico Metacognitivo</div>
+      <h2 class="seccion-titulo">Preparación y Diagnóstico</h2>
+    </div>
+  </div>
+  <div class="divisor"></div>
+
+  <!-- ROLES -->
+  <div class="tarjeta fade-in" style="margin-bottom:2rem;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--azul-oscuro);">Equipo de Trabajo</h3>
+      <a href="file:///C:/Users/USER/Desktop/decimo%20semestre/APRENDIZAJE%20AUT%C3%93NOMO/TAREA%204/Ebook_Proyecto_Pedagogico_Freinet.html#portada" target="_blank"
+         style="display:inline-flex; align-items:center; gap:0.4rem; background:var(--azul-oscuro); color:var(--acento); font-size:0.8rem; font-weight:600; padding:0.45rem 1rem; border-radius:100px; text-decoration:none; letter-spacing:0.04em;">
+        ▶ Estrategias para Fortalecer el Aprendizaje Autónomo — Código 445006
+      </a>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0.75rem;">
+      <div class="rol-card"><div class="rol-avatar">👑</div><div><div class="rol-nombre">Líder</div><div class="rol-desc">Coordinación general del equipo</div></div></div>
+      <div class="rol-card"><div class="rol-avatar">📖</div><div><div class="rol-nombre">Analista de Contenido</div><div class="rol-desc">Revisión y síntesis teórica</div></div></div>
+      <div class="rol-card"><div class="rol-avatar">🤖</div><div><div class="rol-nombre">Especialista en IA</div><div class="rol-desc">Integración de herramientas IA</div></div></div>
+      <div class="rol-card"><div class="rol-avatar">📝</div><div><div class="rol-nombre">Documentalista</div><div class="rol-desc">Registro y organización documental</div></div></div>
+      <div class="rol-card"><div class="rol-avatar">✅</div><div><div class="rol-nombre">Evaluador de Calidad</div><div class="rol-desc">Revisión y retroalimentación</div></div></div>
+    </div>
+  </div>
+
+  <!-- CONTEXTO -->
+  <div class="grid-2 fade-in" style="margin-bottom:2rem;">
+    <div class="tarjeta">
+      <div class="info-chip">📍 Ubicación y contexto</div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; color:var(--azul-oscuro); margin-bottom:0.75rem;">Caracterización del Entorno</h3>
+      <div class="contexto-bloque">
+        <h3>Colegio Freinet – Bogotá D.C.</h3>
+        <p>Entorno urbano con acceso a infraestructuras tecnológicas y culturales. Estudiantes de estratos 2, 3 y 4 con acceso intermedio a recursos digitales.</p>
+      </div>
+      <div class="contexto-bloque" style="border-left-color:var(--acento);">
+        <h3>Población Estudiantil</h3>
+        <p>Jóvenes de 12 a 17 años en bachillerato. Muchos provienen de hogares con escolaridad básica o técnica, formados bajo modelos pedagógicos dirigidos por el docente.</p>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <div class="info-chip">⚠️ Problemática identificada</div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; color:var(--azul-oscuro); margin-bottom:0.75rem;">Baja Autorregulación del Aprendizaje</h3>
+
+      <div class="sintoma-item sintoma">
+        <div class="sintoma-icon" style="background:#FEE2E1; color:#E24B4A;">👁</div>
+        <div><strong style="font-size:0.8rem; font-weight:700; color:#A32D2D; display:block; margin-bottom:0.2rem;">Síntomas</strong>Entrega tardía de trabajos, ausencia de rutinas de estudio, dependencia constante del docente y bajo desempeño en evaluaciones autónomas.</div>
+      </div>
+      <div class="sintoma-item causa">
+        <div class="sintoma-icon" style="background:#FFF3D4; color:#BA7517;">🔍</div>
+        <div><strong style="font-size:0.8rem; font-weight:700; color:#854F0B; display:block; margin-bottom:0.2rem;">Causas</strong>Formación escolar centrada en modelos heterorregulados que privaron al estudiante del desarrollo de habilidades metacognitivas propias.</div>
+      </div>
+      <div class="sintoma-item efecto">
+        <div class="sintoma-icon" style="background:#D4EDDA; color:#2E7D5A;">⚡</div>
+        <div><strong style="font-size:0.8rem; font-weight:700; color:#1A5C3A; display:block; margin-bottom:0.2rem;">Efectos futuros</strong>Baja autoestima académica, trayectoria escolar comprometida y carencia de competencias de aprendizaje continuo para el mundo laboral.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- METACOGNICIÓN -->
+  <div class="tarjeta fade-in" style="margin-bottom:2rem;">
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--azul-oscuro); margin-bottom:1.25rem;">Actividad Metacognitiva del Equipo</h3>
+
+    <div class="meta-pregunta">
+      <div class="q">¿Cómo identificaron el problema?</div>
+      <p>A través de la observación directa del desempeño académico: dificultades recurrentes para organizar tiempos de estudio, cumplir entregas y gestionar estrategias de aprendizaje sin depender del docente. La revisión bibliográfica sobre autorregulación confirmó el patrón.</p>
+    </div>
+    <div class="meta-pregunta">
+      <div class="q">¿Qué criterios usaron para determinar su relevancia?</div>
+      <p>Frecuencia e impacto en el rendimiento académico, pertinencia con el contexto bogotano y respaldo teórico sólido de Lanz (2006) y Flores-González y Trujillo-Rodríguez (2024), quienes confirman que el déficit de autorregulación tiene consecuencias documentadas.</p>
+    </div>
+    <div class="meta-pregunta">
+      <div class="q">¿Qué saben y qué necesitan aprender?</div>
+      <p>El equipo domina los fundamentos teóricos de metacognición y autorregulación, pero requiere profundizar en instrumentos de diagnóstico específicos, metodologías activas para secundaria y diseño de guías pedagógicas con evaluación formativa.</p>
+    </div>
+    <div class="meta-pregunta">
+      <div class="q">¿Fortalezas y limitaciones del equipo?</div>
+      <p><strong>Fortalezas:</strong> manejo de referentes teóricos, análisis crítico, uso de herramientas tecnológicas y disposición colaborativa. <strong>Limitaciones:</strong> coordinación de tiempos entre cargas académicas y falta de experiencia directa en implementación de proyectos en bachillerato.</p>
+    </div>
+  </div>
+
+  <!-- RETO -->
+  <div class="reto-box fade-in">
+    <div class="etiqueta">✦ Formulación del Reto</div>
+    <p>¿Cómo podemos diseñar un conjunto de estrategias pedagógicas que fortalezcan la autorregulación del aprendizaje en estudiantes de bachillerato del Colegio Freinet, de manera que logren planificar, monitorear y evaluar su propio proceso formativo de manera autónoma y sostenida?</p>
+  </div>
+</section>
+</div>
+
+<div class="sep"></div>
+
+<!-- ======================== FASE 2 ======================== -->
+<section id="fase2" class="fade-in">
+  <div class="fase-tag">● Fase 2</div>
+  <div class="seccion-header">
+    <div class="seccion-numero">2</div>
+    <div>
+      <div class="seccion-subtitulo">Autorregulación y Planificación Estratégica</div>
+      <h2 class="seccion-titulo">Diseño del Proyecto Pedagógico</h2>
+    </div>
+  </div>
+  <div class="divisor"></div>
+
+  <!-- TÍTULO Y JUSTIFICACIÓN -->
+  <div class="tarjeta fade-in" style="margin-bottom:2rem;">
+    <div class="info-chip">📌 Título del proyecto</div>
+    <div class="proyecto-titulo">Estrategias para Fortalecer el Aprendizaje Autónomo en Alumnos de Bachillerato a Través de la Organización y la Autorregulación</div>
+    <hr style="border:none; border-top:1px solid var(--gris-borde); margin:1.25rem 0;"/>
+    <h4 style="font-size:0.82rem; font-weight:700; color:var(--azul-claro); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.7rem;">Justificación</h4>
+    <p style="font-size:0.9rem; color:var(--texto-secundario); line-height:1.8;">El aprendizaje autónomo es una capacidad fundamental en la educación contemporánea: facilita que los estudiantes asuman un rol activo en su formación y desarrollen competencias de planificación, control y evaluación de su propio aprendizaje (Flores-González y Trujillo-Rodríguez, 2024). En el contexto del Colegio Freinet se evidencia que la formación previa centrada en modelos heterorregulados ha limitado estas habilidades, generando procrastinación, baja tolerancia a la frustración y dependencia del docente. La intervención pedagógica mediante estrategias activas y herramientas tecnológicas es, por tanto, urgente y pertinente (Paredes et al., 2021; Lanz, 2006).</p>
+    <hr style="border:none; border-top:1px solid var(--gris-borde); margin:1.25rem 0;"/>
+    <h4 style="font-size:0.82rem; font-weight:700; color:var(--azul-claro); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.7rem;">Propósito Formativo</h4>
+    <p style="font-size:0.9rem; color:var(--texto-secundario); line-height:1.8;">Fortalecer el aprendizaje autónomo en alumnos de bachillerato mediante la aplicación de estrategias pedagógicas enfocadas en la autorregulación, la organización y la culminación de trabajos académicos, promoviendo una participación activa, responsable y consciente en su proceso formativo.</p>
+    <hr style="border:none; border-top:1px solid var(--gris-borde); margin:1.25rem 0;"/>
+    <h4 style="font-size:0.82rem; font-weight:700; color:var(--azul-claro); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.7rem;">Población Objetivo</h4>
+    <p style="font-size:0.9rem; color:var(--texto-secundario); line-height:1.8;">Estudiantes de bachillerato del Colegio Freinet (Bogotá D.C.) con dificultades en organización académica, regulación de conducta y culminación de tareas. Rango de edad: 12–17 años.</p>
+  </div>
+
+  <!-- RESULTADOS DE APRENDIZAJE -->
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--azul-oscuro); margin-bottom:1.25rem;" class="fade-in">Resultados de Aprendizaje</h3>
+  <div class="grid-3 fade-in" style="margin-bottom:2.5rem;">
+    <div class="resultado-card">
+      <div class="resultado-numero">01</div>
+      <div class="resultado-texto">Desarrollar competencias de <strong>planificación y organización académica</strong>, utilizando tácticas que faciliten la estructuración y priorización autónoma de tareas.</div>
+    </div>
+    <div class="resultado-card" style="border-top-color:var(--acento);">
+      <div class="resultado-numero" style="color:rgba(232,168,56,0.2);">02</div>
+      <div class="resultado-texto">Fortalecer la <strong>autorregulación del aprendizaje</strong>: controlar conductas, manejar la atención y gestionar la frustración durante actividades académicas.</div>
+    </div>
+    <div class="resultado-card" style="border-top-color:var(--verde);">
+      <div class="resultado-numero" style="color:rgba(46,125,90,0.15);">03</div>
+      <div class="resultado-texto">Mejorar la <strong>responsabilidad, el compromiso y la perseverancia</strong> en el desempeño escolar para incrementar la conclusión efectiva de tareas.</div>
+    </div>
+  </div>
+
+  <!-- METODOLOGÍA / GUÍAS -->
+  <div class="tarjeta fade-in">
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--azul-oscuro); margin-bottom:0.5rem;">Metodología — Guías Pedagógicas</h3>
+    <p style="font-size:0.87rem; color:var(--texto-suave); margin-bottom:1.25rem;">Una guía por resultado de aprendizaje. Selecciona cada pestaña para explorar su contenido.</p>
+
+    <div class="tabs-container">
+      <div class="tabs-nav">
+        <button class="tab-btn activo" onclick="cambiarTab(0)">Guía 1 · Planificación</button>
+        <button class="tab-btn" onclick="cambiarTab(1)">Guía 2 · Autorregulación</button>
+        <button class="tab-btn" onclick="cambiarTab(2)">Guía 3 · Responsabilidad</button>
+      </div>
+
+      <!-- GUÍA 1 -->
+      <div class="tab-panel activo" id="tab-0">
+        <div class="guia-seccion">
+          <h4>Resultado de aprendizaje</h4>
+          <p>Desarrollar competencias de planificación y organización académica mediante tácticas que faciliten la estructuración autónoma de tareas escolares.</p>
+        </div>
+        <div class="guia-seccion">
+          <h4>Contenidos a desarrollar</h4>
+          <ul>
+            <li>Fundamentos de la planificación académica y gestión del tiempo</li>
+            <li>Técnicas de priorización: matriz de Eisenhower aplicada al estudio</li>
+            <li>Diseño de agendas y cronogramas de estudio personalizados</li>
+            <li>Establecimiento de metas SMART en el contexto escolar</li>
+          </ul>
+        </div>
+        <div class="guia-seccion">
+          <h4>Recursos y herramientas</h4>
+          <ul>
+            <li><strong>Humanos:</strong> docente orientador, compañeros de estudio</li>
+            <li><strong>Tecnológicos:</strong> Google Calendar, Notion, Trello para gestión de tareas</li>
+            <li><strong>Físicos:</strong> agendas, tableros de planificación semanal</li>
+          </ul>
+        </div>
+        <div class="guia-seccion">
+          <h4>Actividades pedagógicas</h4>
+          <ul>
+            <li>Taller práctico de diseño de agenda semanal personalizada</li>
+            <li>Ejercicio de priorización con lista de tareas reales pendientes</li>
+            <li>Reto de la semana: cumplir plan diseñado y registrar avances</li>
+            <li>Reflexión grupal: ¿qué funcionó y qué ajustar?</li>
+          </ul>
+        </div>
+        <div class="guia-seccion">
+          <h4>Proceso evaluativo</h4>
+          <div>
+            <span class="eval-pill">Portafolio de planificación semanal</span>
+            <span class="eval-pill">Rúbrica de organización</span>
+            <span class="eval-pill">Autoevaluación reflexiva</span>
+            <span class="eval-pill">Coevaluación entre pares</span>
+          </div>
+          <p style="margin-top:0.5rem;">Se verificará el logro cuando el estudiante sea capaz de diseñar y cumplir de manera autónoma un plan de estudio semanal con al menos el 70% de las actividades completadas en los tiempos previstos.</p>
+        </div>
+      </div>
+
+      <!-- GUÍA 2 -->
+      <div class="tab-panel" id="tab-1">
+        <div class="guia-seccion">
+          <h4>Resultado de aprendizaje</h4>
+          <p>Fortalecer la autorregulación del aprendizaje: controlar conductas impulsivas, sostener la atención y gestionar la frustración durante el desarrollo de actividades académicas.</p>
+        </div>
+        <div class="guia-seccion">
+          <h4>Contenidos a desarrollar</h4>
+          <ul>
+            <li>Metacognición y monitoreo del propio aprendizaje (Lanz, 2006)</li>
+            <li>Estrategias para el control inhibitorio y la atención sostenida</li>
+            <li>Técnicas de manejo de la frustración académica</li>
+            <li>Automonitoreo: diarios de aprendizaje y checklists de progreso</li>
+          </ul>
+        </div>
+        <div class="guia-seccion">
+          <h4>Recursos y herramientas</h4>
+          <ul>
+            <li><strong>Humanos:</strong> psicoorientador, docente de acompañamiento</li>
+            <li><strong>Tecnológicos:</strong> aplicaciones de atención (Forest, Pomodoro Timer)</li>
+            <li><strong>Didácticos:</strong> diario de aprendizaje estructurado, fichas metacognitivas</li>
+          </ul>
+        </div>
+        <div class="guia-seccion">
+          <h4>Actividades pedagógicas</h4>
+          <ul>
+            <li>Aplicación de técnica Pomodoro en sesiones de estudio supervisadas</li>
+            <li>Escritura de diario de aprendizaje diario (5 minutos al finalizar clases)</li>
+            <li>Taller de identificación y manejo de emociones frente al fracaso académico</li>
+            <li>Círculo de reflexión quincenal sobre avances y dificultades</li>
+          </ul>
+        </div>
+        <div class="guia-seccion">
+          <h4>Proceso evaluativo</h4>
+          <div>
+            <span class="eval-pill">Diario de aprendizaje</span>
+            <span class="eval-pill">Fichas de automonitoreo</span>
+            <span class="eval-pill">Observación docente</span>
+            <span class="eval-pill">Entrevista reflexiva</span>
+          </div>
+          <p style="margin-top:0.5rem;">El logro se evidencia cuando el estudiante identifica sus propias dificultades de atención, implementa al menos una estrategia de regulación de manera autónoma y registra su progreso consistentemente durante dos semanas.</p>
+        </div>
+      </div>
+
+      <!-- GUÍA 3 -->
+      <div class="tab-panel" id="tab-2">
+        <div class="guia-seccion">
+          <h4>Resultado de aprendizaje</h4>
+          <p>Mejorar la responsabilidad, el compromiso y la perseverancia en el desempeño escolar para incrementar la tasa de conclusión efectiva de tareas y proyectos académicos.</p>
+        </div>
+        <div class="guia-seccion">
+          <h4>Contenidos a desarrollar</h4>
+          <ul>
+            <li>La automotivación y su relación con el rendimiento académico (Sáenz Espín et al., 2024)</li>
+            <li>Pensamiento crítico y creativo como motor del aprendizaje autónomo</li>
+            <li>Establecimiento de compromisos académicos y sistemas de rendición de cuentas</li>
+            <li>Celebración de logros y construcción de identidad como aprendiz autónomo</li>
+          </ul>
+        </div>
+        <div class="guia-seccion">
+          <h4>Recursos y herramientas</h4>
+          <ul>
+            <li><strong>Humanos:</strong> mentor par (estudiante modelo), docente tutor</li>
+            <li><strong>Tecnológicos:</strong> plataforma de seguimiento de metas, padlet colaborativo</li>
+            <li><strong>Didácticos:</strong> tablero de compromisos, mural de logros del aula</li>
+          </ul>
+        </div>
+        <div class="guia-seccion">
+          <h4>Actividades pedagógicas</h4>
+          <ul>
+            <li>Firma de "contrato de aprendizaje" entre estudiante y docente</li>
+            <li>Proyecto de 4 semanas con entregas parciales y retroalimentación continua</li>
+            <li>Presentación de logros ante el grupo: "Mi avance esta semana"</li>
+            <li>Actividad de mentoría entre pares para sostenerse mutuamente</li>
+          </ul>
+        </div>
+        <div class="guia-seccion">
+          <h4>Proceso evaluativo</h4>
+          <div>
+            <span class="eval-pill">Tasa de entrega puntual</span>
+            <span class="eval-pill">Contrato de aprendizaje</span>
+            <span class="eval-pill">Presentación de logros</span>
+            <span class="eval-pill">Escala de valoración docente</span>
+          </div>
+          <p style="margin-top:0.5rem;">El logro se evidencia cuando el estudiante completa al menos el 80% de las tareas asignadas dentro del plazo establecido durante el período de intervención, con mejora progresiva y sostenida semana a semana.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTORREGULACIÓN DEL EQUIPO -->
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--azul-oscuro); margin:2.5rem 0 1.25rem;" class="fade-in">Actividad de Autorregulación del Equipo</h3>
+  <div class="grid-2 fade-in">
+    <div class="auto-card">
+      <div class="icono-area" style="background:#EBF4FF; color:var(--azul-claro);">📋</div>
+      <h4>Planificación</h4>
+      <p>El plan es realista: las actividades están alineadas con los objetivos y son apropiadas para el contexto. Se ajustó la distribución del tiempo y se reforzó la comunicación interna para garantizar el cumplimiento de cada fase a tiempo.</p>
+    </div>
+    <div class="auto-card">
+      <div class="icono-area" style="background:#FFF8EC; color:var(--acento);">🔍</div>
+      <h4>Monitoreo</h4>
+      <p>Se detectaron distracciones potenciales: descoordinación de tiempos, carga académica individual y uso no productivo de dispositivos. Se reforzó el compromiso grupal mediante acuerdos de comunicación y puntos de control semanales.</p>
+    </div>
+    <div class="auto-card">
+      <div class="icono-area" style="background:var(--verde-suave); color:var(--verde);">⚙️</div>
+      <h4>Control y Ejecución</h4>
+      <p>Se usaron herramientas colaborativas de manera efectiva (Meet, documentos compartidos). Cuando hubo obstáculos, el equipo buscó apoyo entre pares y consultó activamente los recursos bibliográficos propuestos.</p>
+    </div>
+    <div class="auto-card">
+      <div class="icono-area" style="background:#F0EBF8; color:#7B5EA7;">🌟</div>
+      <h4>Evaluación</h4>
+      <p>Se podría mejorar la distribución equitativa de cargas desde el inicio, establecer roles más detallados para cada fase y crear mecanismos de seguimiento más frecuentes para detectar dificultades antes de que escalen.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ======================== FASE 3 ======================== -->
+<div class="fondo-alterno">
+<section id="fase3" class="fade-in">
+  <div class="fase-tag">● Fase 3</div>
+  <div class="seccion-header">
+    <div class="seccion-numero">3</div>
+    <div>
+      <div class="seccion-subtitulo">Ejecución, Adaptación y Motivación</div>
+      <h2 class="seccion-titulo">Reflexión y Automotivación</h2>
+    </div>
+  </div>
+  <div class="divisor"></div>
+
+  <div class="moti-card fade-in" style="margin-bottom:2rem;">
+    <div class="moti-card-header">
+      <div class="info-chip">💡 Identificación del propósito</div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--azul-oscuro);">¿Qué nos inspira y qué cambio podemos generar?</h3>
+    </div>
+    <div class="moti-card-body">
+      <p style="font-size:0.9rem; color:var(--texto-secundario); line-height:1.8; margin-bottom:0.9rem;">Este proyecto nos inspira porque parte de una realidad concreta y cercana: jóvenes reales del Colegio Freinet que conviven con la procrastinación, la dificultad para fijar metas y la frustración de no saber cómo estudiar de forma autónoma. Diseñar una propuesta que pueda transformar esa realidad nos da un propósito claro.</p>
+      <p style="font-size:0.9rem; color:var(--texto-secundario); line-height:1.8;">El cambio positivo es tangible: si los estudiantes logran desarrollar habilidades de autorregulación, no solo mejorarán en el colegio, sino que estarán más preparados para la vida universitaria, el mundo laboral y las decisiones personales. Estamos contribuyendo a que los jóvenes bogotanos sean más dueños de su propio proceso vital.</p>
+    </div>
+  </div>
+
+  <div class="moti-card fade-in" style="margin-bottom:2rem;">
+    <div class="moti-card-header">
+      <div class="info-chip">💪 Manejo de la frustración</div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--azul-oscuro);">¿Cómo abordamos las dificultades?</h3>
+    </div>
+    <div class="moti-card-body">
+      <p style="font-size:0.9rem; color:var(--texto-secundario); line-height:1.8; margin-bottom:0.9rem;">Hubo momentos reales de tensión: coordinar tiempos entre integrantes con cargas distintas, reuniones postergadas, presión en las entregas. También costó encontrar claridad en la problemática al inicio, moviéndonos entre varias ideas antes de afilar el enfoque.</p>
+      <p style="font-size:0.9rem; color:var(--texto-secundario); line-height:1.8;">Nuestra clave fue nombrar la frustración en voz alta, sin dramatizarla. En las reuniones, cuando alguien decía "esto no me está quedando claro", se abría la puerta para reorganizarse. Aprendimos que la frustración no es señal de fracaso; muchas veces es señal de que estamos en el borde de aprender algo nuevo.</p>
+    </div>
+  </div>
+
+  <!-- ESTRATEGIAS -->
+  <div class="tarjeta fade-in" style="margin-bottom:2rem;">
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--azul-oscuro); margin-bottom:1.25rem;">Estrategias para No Rendirse</h3>
+    <div class="estrategia-item">
+      <div class="estrategia-num">1</div>
+      <div class="estrategia-texto">
+        <strong>Dividir el trabajo en partes pequeñas</strong>
+        <p>En lugar de ver el proyecto como un bloque intimidante, lo fuimos descomponiendo en tareas concretas. Esto permitía sentir avance real, lo que renovaba la energía del grupo en cada etapa completada.</p>
+      </div>
+    </div>
+    <div class="estrategia-item">
+      <div class="estrategia-num">2</div>
+      <div class="estrategia-texto">
+        <strong>Hablar entre compañeros</strong>
+        <p>El trabajo colaborativo fue fuente de motivación en sí mismo. Cuando uno decaía, otro sostenía. Esto confirmó en la práctica lo que teorizamos: el aprendizaje compartido y el apoyo entre pares son poderosos.</p>
+      </div>
+    </div>
+    <div class="estrategia-item">
+      <div class="estrategia-num">3</div>
+      <div class="estrategia-texto">
+        <strong>Volver a la motivación inicial</strong>
+        <p>Cuando el cansancio era mayor, recordar el para qué ayudó a retomar el rumbo. Releer la descripción del problema —esos jóvenes con dificultades reales— recordaba que el trabajo tenía sentido más allá de la nota.</p>
+      </div>
+    </div>
+    <div class="estrategia-item">
+      <div class="estrategia-num">4</div>
+      <div class="estrategia-texto">
+        <strong>Tomar pausas conscientes</strong>
+        <p>Aprender a descansar sin culpa fue algo que el equipo tuvo que trabajar. Reconocimos que la productividad sostenida requiere recuperación, y que forzar el trabajo en momentos de agotamiento produce resultados pobres.</p>
+      </div>
+    </div>
+    <div class="estrategia-item">
+      <div class="estrategia-num">5</div>
+      <div class="estrategia-texto">
+        <strong>Buscar nuevas fuentes de información</strong>
+        <p>Cuando la propuesta estaba estancada, recurrir a los textos bibliográficos o buscar artículos complementarios renovaba la perspectiva y aportaba ideas frescas que desbloqueaban el proceso.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CITA -->
+  <div class="cita-bloque fade-in">
+    <blockquote>"Cuando los estudiantes desarrollan capacidades de planificación, autorregulación y automotivación, no solo mejoran su rendimiento académico, sino que construyen bases sólidas para el aprendizaje a lo largo de toda la vida."</blockquote>
+    <cite>Sáenz Espín et al. (2024)</cite>
+  </div>
+
+  <!-- LOGROS -->
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--azul-oscuro); margin:2rem 0 1.25rem;" class="fade-in">Celebración de Logros: ¿Qué Aprendimos?</h3>
+  <div class="logros-grid fade-in">
+    <div class="logro-item">
+      <span class="emoji">🧠</span>
+      <h4>La metacognición como práctica</h4>
+      <p>Cada vez que preguntamos "¿vamos bien?", "¿qué ajustamos?", "¿somos coherentes?", estábamos ejerciendo la metacognición de manera real, no teórica.</p>
+    </div>
+    <div class="logro-item">
+      <span class="emoji">🤝</span>
+      <h4>Trabajar con las diferencias</h4>
+      <p>Las perspectivas diversas del equipo, que al inicio generaban fricción, se convirtieron en fortaleza: enriquecieron el análisis y ampliaron la propuesta.</p>
+    </div>
+    <div class="logro-item">
+      <span class="emoji">📚</span>
+      <h4>Leer con profundidad</h4>
+      <p>Los referentes teóricos dejaron de ser citas obligatorias para convertirse en voces con las que dialogamos genuinamente a lo largo del proceso.</p>
+    </div>
+    <div class="logro-item">
+      <span class="emoji">🌟</span>
+      <h4>Somos capaces</h4>
+      <p>Somos capaces de organizarnos, sostener un proyecto con rigor y hacer propuestas fundamentadas. Ese es un logro que merece celebrarse sin timidez.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="sep"></div>
+
+<!-- ======================== REFERENCIAS ======================== -->
+<section id="referencias" class="fade-in">
+  <div class="seccion-header">
+    <div class="seccion-numero" style="background:var(--gris-borde); color:var(--azul-oscuro);">📎</div>
+    <div>
+      <div class="seccion-subtitulo">Normas APA 7.ª edición</div>
+      <h2 class="seccion-titulo">Referencias Bibliográficas</h2>
+    </div>
+  </div>
+  <div class="divisor"></div>
+
+  <div class="ref-item">
+    Flores-González, E., y Trujillo-Rodríguez, A. V. (2024). Metacognición y autorregulación del aprendizaje. <em>Revista Fedumar, 11</em>(1), 194–198.
+    <a href="https://doi.org/10.31948/fpe.v11i1.4299" target="_blank">https://doi.org/10.31948/fpe.v11i1.4299</a>
+  </div>
+  <div class="ref-item">
+    Instituto Universitario de Innovación Ciencia y Tecnología Inudi Perú. (2022). <em>Modelo de estrategias de aprendizaje autónomo para el pensamiento crítico y creativo en estudiantes de educación primaria</em> (pp. 26–47). Editorial Inudi.
+    <a href="https://editorial.inudi.edu.pe/index.php/editorialinudi/catalog/view/23/17/33" target="_blank">https://editorial.inudi.edu.pe/index.php/editorialinudi/catalog/view/23/17/33</a>
+  </div>
+  <div class="ref-item">
+    Lanz, M. Z. (2006). Aprendizaje autorregulado: el lugar de la cognición, la metacognición y la motivación. <em>Estudios Pedagógicos, 32</em>(2), 121–132.
+    <a href="https://www.redalyc.org/articulo.oa?id=173514131006" target="_blank">https://www.redalyc.org/articulo.oa?id=173514131006</a>
+  </div>
+  <div class="ref-item">
+    Paredes Paredes, C. E., Campoverde Agurto, M. P., y Játiva Macas, D. F. (2021). Herramientas tecno-educativas del siglo XXI: fortaleciendo competencias digitales docentes para la enseñanza y aprendizaje. <em>Sociedad & Tecnología, 4</em>(S2), 335–349.
+    <a href="https://doi.org/10.51247/st.v4iS2.155" target="_blank">https://doi.org/10.51247/st.v4iS2.155</a>
+  </div>
+  <div class="ref-item">
+    Sáenz Espín, R. E., Medina León, A., Veloz Borja, C. R., y Lucas Mera, L. L. (2024). Influencia del aprendizaje autónomo en la autoestima de los estudiantes de quinto año de básica. <em>Revista UNIANDES Episteme, 11</em>(1), 17–31.
+    <a href="https://research-ebsco-com.bibliotecavirtual.unad.edu.co/c/qcagk4/viewer/pdf/xkxtk7c4tf" target="_blank">https://research-ebsco-com.bibliotecavirtual.unad.edu.co/c/qcagk4/viewer/pdf/xkxtk7c4tf</a>
+  </div>
+  <div class="ref-item">
+    Bernate, B. S. (2022). <em>OVI Aprendizaje Basado en Problemas</em> [Objeto virtual de información OVI]. Repositorio Institucional UNAD.
+    <a href="https://repository.unad.edu.co/handle/10596/50734" target="_blank">https://repository.unad.edu.co/handle/10596/50734</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>E-Book — Proyecto Pedagógico para el Fortalecimiento del Aprendizaje Autónomo</strong><br/>
+  Colegio de Educación Técnica y Académica Freinet · Bogotá D.C., Colombia<br/>
+  Curso Aprendizaje Autónomo — Código 445006 · Universidad Nacional Abierta y a Distancia – UNAD<br/>
+  Tarea 3: Diseño de Proyecto · 2026
+</footer>
+
+<!-- BOTÓN SCROLL TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">↑</button>
+
+<script>
+  // Barra de progreso
+  window.addEventListener('scroll', () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const scrolled = window.scrollY;
+    const pct = Math.round((scrolled / scrollable) * 100);
+    document.getElementById('progreso').style.width = pct + '%';
+
+    // Scroll top button
+    const btn = document.getElementById('scrollTop');
+    if (scrolled > 400) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+
+    // Nav activo
+    const secciones = ['portada','fase1','fase2','fase3','referencias'];
+    const links = document.querySelectorAll('.nav-links a');
+    let actual = '';
+    secciones.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 100) actual = id;
+    });
+    links.forEach(a => {
+      a.classList.toggle('activo', a.getAttribute('href') === '#' + actual);
+    });
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Tabs
+  function cambiarTab(idx) {
+    document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('activo', i===idx));
+    document.querySelectorAll('.tab-panel').forEach((p,i) => p.classList.toggle('activo', i===idx));
+  }
+</script>
+</body>
+</html>
